@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ג’רביס הישראלי</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070d">
+<style>
+:root{--c:#27c4ff;--bg:#05070d;--tx:#dff6ff;--dim:#6f8a97;--ln:#1b2f3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+input,select{background:#0b1620;border:1px solid var(--ln);border-radius:12px;padding:12px;width:100%;font-size:16px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.btn{background:transparent;border:1px solid var(--c);color:var(--c);border-radius:12px;padding:11px 18px;font-size:16px;cursor:pointer}
+.btn.dim{border-color:var(--ln);color:var(--dim)}
+.ov{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+.ov input{max-width:320px;text-align:center}
+#set{justify-content:flex-start;overflow:auto;align-items:stretch;text-align:right}
+#set label{display:block;color:var(--dim);font-size:14px;margin:10px 0 4px}
+#set .row{display:flex;gap:10px;flex-wrap:wrap}
+#set a{color:var(--c)}
+.sw{width:38px;height:38px;border-radius:50%;border:2px solid var(--ln);padding:0;cursor:pointer}
+#app{position:relative;height:100%;display:flex;flex-direction:column;padding:16px 18px 12px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 16%,#05070d),#05070d 72%)}
+.frame{position:absolute;inset:6px;pointer-events:none;border:1px solid color-mix(in srgb,var(--c) 28%,transparent);background:linear-gradient(var(--c),var(--c)) 0 0/26px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/2px 26px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/26px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/2px 26px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/26px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/2px 26px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/26px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/2px 26px no-repeat}
+.box{border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:6px;padding:6px 10px;font-size:13px;min-width:104px;background:color-mix(in srgb,var(--c) 7%,transparent)}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+#clk{font-size:20px;font-weight:600;letter-spacing:.05em}
+#dt{font-size:12px;color:var(--dim)}
+#bbar{height:6px;border:1px solid var(--c);border-radius:3px;margin-top:4px}
+#bf{height:100%;background:var(--c);width:0}
+#pal{display:none;gap:8px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}
+#pal.show{display:flex}
+#ttl{text-align:center;margin-top:10px}
+#ttl h1{margin:0;font-size:34px;letter-spacing:.28em;font-weight:600;color:#fff;text-shadow:0 0 18px var(--c),0 0 4px var(--c);padding-inline-start:.28em}
+#ttl div{font-size:13px;color:var(--c);letter-spacing:.08em;margin-top:2px}
+#stage{flex:1;min-height:0;position:relative}
+#orb{width:100%;height:100%;display:block}
+.tag{position:absolute;font-size:12px;color:var(--c);opacity:.9}
+#wave{width:100%;height:56px;display:block}
+#vl{text-align:center;font-size:12px;color:var(--c);min-height:16px}
+#sub{min-height:20px;text-align:center;color:var(--dim);font-size:14px;margin:2px 0}
+#log{max-height:15vh;overflow:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
+#log div{padding:6px 10px;border-radius:8px;font-size:15px;line-height:1.4;max-width:94%}
+#log .me{align-self:flex-start;color:var(--dim);background:color-mix(in srgb,var(--c) 8%,transparent)}
+#log .ai{align-self:flex-end;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+#bar{display:none;gap:8px;margin-bottom:8px}#bar.show{display:flex}
+#stats{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--dim);border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent);padding-top:6px;margin-bottom:8px}
+#stats b{color:var(--tx);font-weight:600;display:block;font-size:13px}
+#dock{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#dock button{background:color-mix(in srgb,var(--c) 7%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:10px;padding:7px 0 5px;color:var(--c);font-size:10.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+#dock button span{font-size:20px;line-height:1.1}
+#dock button.on{background:var(--c);color:#000}
+#bootlines{font-size:19px;line-height:2;color:var(--c);min-height:130px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="lock" class="ov">
+  <div id="lt" style="font-size:20px;max-width:300px"></div>
+  <input id="lp" type="password" autocomplete="off" aria-label="קוד">
+  <button id="lb" class="btn"></button>
+  <button id="lbio" class="btn dim" hidden>טביעת אצבע</button>
+</div>
+
+<div id="boot" class="ov" hidden><div id="bootlines"></div></div>
+
+<div id="set" class="ov" hidden>
+  <h2 style="margin:0">הגדרות</h2>
+  <label for="fn">איך לקרוא לך</label><input id="fn">
+  <label for="fk">מפתח Gemini (נשמר רק בדפדפן הזה). <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">יצירת מפתח</a></label><input id="fk" type="password" autocomplete="off">
+  <label for="fm">שם המודל</label><input id="fm" dir="ltr">
+  <label for="fl">שפת ההקשבה</label>
+  <select id="fl"><option value="he">עברית</option><option value="en">English</option></select>
+  <label for="fr">מהירות דיבור</label><input id="fr" type="range" min="0.7" max="1.4" step="0.05">
+  <label>צבע הכדור</label>
+  <div class="row" id="sws"></div>
+  <div class="row" style="margin-top:8px"><input id="fc" type="color" style="width:64px;padding:2px;height:44px"><span style="color:var(--dim);align-self:center">צבע משלך</span></div>
+  <label>אבטחה והיסטוריה</label>
+  <div class="row">
+    <button id="bpass" class="btn dim">שינוי קוד</button>
+    <button id="bbio" class="btn dim">הפעלת טביעת אצבע</button>
+    <button id="bclr" class="btn dim">מחיקת היסטוריה</button>
+  </div>
+  <button id="bclose" class="btn" style="margin-top:20px">סגירה</button>
+</div>
+
+<div id="app" hidden>
+  <div class="frame"></div>
+  <div id="hud">
+    <div><div id="clk">--:--</div><div id="dt"></div></div>
+    <button id="bpal" class="btn dim" aria-label="צבעים" style="padding:6px 10px">🎨</button>
+    <div class="box" id="btb"><span id="bt">--</span> סוללה<div id="bbar"><div id="bf"></div></div></div>
+  </div>
+  <div id="pal"></div>
+  <div id="ttl"><h1>J.A.R.V.I.S.</h1><div>ג’רביס הישראלי // מחובר</div></div>
+  <div id="stage"><canvas id="orb"></canvas>
+    <span class="tag" style="top:6px;right:0">ליבה: מגיבה</span>
+    <span class="tag" style="top:6px;left:0" dir="ltr">AI // LINK</span>
+    <span class="tag" style="bottom:6px;right:0" id="st"></span>
+    <span class="tag" style="bottom:6px;left:0" dir="ltr" id="tmod"></span>
+  </div>
+  <canvas id="wave"></canvas><div id="vl"></div>
+  <div id="sub"></div><div id="log"></div>
+  <div id="bar"><input id="inp" placeholder="תכתוב כאן" enterkeyhint="send"><button id="send" class="btn">שלח</button></div>
+  <div id="stats"><div>רשת<b id="s1">-</b></div><div>זיכרון<b id="s2">-</b></div><div>ליבות<b id="s3">-</b></div><div>שיחות<b id="s4">-</b></div></div>
+  <div id="dock">
+    <button id="dmic"><span>🎤</span>דבר</button>
+    <button id="dtxt"><span>⌨</span>הקלדה</button>
+    <button id="ddiag"><span>🩺</span>אבחון</button>
+    <button id="dnet"><span>🌐</span>רשת</button>
+    <button id="dmed"><span>▶</span>מדיה</button>
+    <button id="dset"><span>⚙</span>הגדרות</button>
+    <button id="dlock"><span>🔒</span>נעילה</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cfg=Object.assign({key:'',model:'gemini-2.5-flash',name:'',lang:'he',rate:1,color:'#27c4ff',pass:'',cred:''},LS.g('jv_cfg',{}));
+let hist=LS.g('jv_hist',[]);
+const save=()=>LS.s('jv_cfg',cfg);
+let COL=cfg.color;
+function setColor(c){COL=c;cfg.color=c;document.documentElement.style.setProperty('--c',c);save()}
+setColor(cfg.color);
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+
+/* ---------- נעילה ---------- */
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jv:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function regBio(){
+  try{
+    const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Jarvis'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'me',displayName:'me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+    cfg.cred=b64(c.rawId);save();return true;
+  }catch(e){return false}
+}
+async function bioUnlock(){
+  try{
+    await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(cfg.cred)}],userVerification:'required',timeout:60000}});
+    return true;
+  }catch(e){return false}
+}
+const lt=$('#lt'),lp=$('#lp'),lb=$('#lb'),lbio=$('#lbio');
+function lockInit(){
+  if(!cfg.pass){lt.textContent='ברוך הבא לג’רביס הישראלי. בחר קוד נעילה, לפחות 4 תווים.';lb.textContent='קבע קוד';lbio.hidden=true}
+  else{lt.textContent='ג’רביס נעול. הכנס קוד.';lb.textContent='פתח';lbio.hidden=!cfg.cred}
+}
+lb.onclick=async()=>{
+  const v=lp.value;
+  try{
+    if(!cfg.pass){
+      if(v.length<4){lt.textContent='הקוד קצר מדי. לפחות 4 תווים.';return}
+      cfg.pass=await sha(v);save();
+      if(window.PublicKeyCredential&&confirm('להפעיל פתיחה בטביעת אצבע?'))await regBio();
+      start();
+    }else if(await sha(v)===cfg.pass){start()}
+    else{lt.textContent='הקוד שגוי. נסה שוב.';lp.value=''}
+  }catch(e){lt.textContent='הנעילה צריכה כתובת https. העלה את הקובץ ל-GitHub Pages.'}
+};
+lp.onkeydown=e=>{if(e.key==='Enter')lb.click()};
+lbio.onclick=async()=>{if(await bioUnlock())start();else lt.textContent='טביעת האצבע לא עבדה. הכנס קוד.'};
+
+/* ---------- אתחול ---------- */
+function start(){
+  $('#lock').hidden=true;$('#boot').hidden=false;
+  const L=['מאתחל מערכות…','טוען ליבת שפה…','מכייל קול…','ג’רביס מחובר ✓'];const el=$('#bootlines');el.textContent='';
+  L.forEach((t,i)=>setTimeout(()=>{el.appendChild(Object.assign(document.createElement('div'),{textContent:t}))},i*650));
+  setTimeout(()=>{
+    $('#boot').hidden=true;$('#app').hidden=false;rs();
+    renderLog();
+    speak(`שלום ${cfg.name||''}, ג’רביס כאן. מה עושים היום?`.replace('  ',' '));
+    if(!cfg.key)openSet();
+  },L.length*650+500);
+}
+
+/* ---------- הכדור ---------- */
+const cv=$('#orb'),cx=cv.getContext('2d'),wv=$('#wave'),wx=wv.getContext('2d');let W=0,H=0,WW=0,WH=0;const D=window.devicePixelRatio||1;
+function fit(c,x){const r=c.getBoundingClientRect();c.width=r.width*D;c.height=r.height*D;x.setTransform(D,0,0,D,0,0);return[r.width,r.height]}
+function rs(){[W,H]=fit(cv,cx);[WW,WH]=fit(wv,wx)}
+window.addEventListener('resize',rs);
+let state='idle',lvl=0,t=0,bump=0;
+const RG=[[.55,[60,40],.6,1.5],[.7,[8,6],-.9,1],[.85,[120,30],.35,2.5],[1,[3,9],-.5,1],[1.18,[200,40],.25,3],[1.38,[50,18],-.2,1.5],[1.6,[6,4],.4,1]];
+function draw(){
+  t+=.016;let tg;
+  if(state==='speak')tg=.3+.4*Math.abs(Math.sin(t*9))*(.55+.45*Math.sin(t*3.3));
+  else if(state==='think')tg=.16+.1*Math.sin(t*5);
+  else if(state==='listen'){tg=.1+bump;bump*=.92}
+  else tg=.05+.03*Math.sin(t*1.5);
+  lvl+=(tg-lvl)*.15;
+  cx.clearRect(0,0,W,H);
+  const m=Math.min(W,H),R=m*.2*(1+lvl*.12),X=W/2,Y=H/2;
+  let g=cx.createRadialGradient(X,Y,0,X,Y,R*2.4);
+  g.addColorStop(0,hexA(COL,.45+lvl*.4));g.addColorStop(.5,hexA(COL,.1));g.addColorStop(1,hexA(COL,0));
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.lineWidth=1;cx.strokeStyle=hexA(COL,.35);cx.setLineDash([]);
+  cx.beginPath();cx.moveTo(X,Y-R*2.2);cx.lineTo(X,Y+R*2.2);cx.moveTo(X-R*2.2,Y);cx.lineTo(X+R*2.2,Y);cx.stroke();
+  RG.forEach(([k,dash,sp,lw],i)=>{
+    cx.setLineDash(dash.map(d=>d*R/80));cx.lineDashOffset=-t*sp*60;
+    cx.lineWidth=lw;cx.strokeStyle=hexA(COL,.9-i*.09);
+    cx.beginPath();cx.arc(X,Y,R*k*(1+lvl*.06*(i%3)),0,6.283);cx.stroke();
+  });
+  cx.setLineDash([]);cx.lineWidth=1;cx.strokeStyle=hexA(COL,.6);
+  for(let i=0;i<90;i++){const a=i/90*6.283,r0=R*1.78,r1=r0+R*(i%5?.06:.13);cx.beginPath();cx.moveTo(X+Math.cos(a)*r0,Y+Math.sin(a)*r0);cx.lineTo(X+Math.cos(a)*r1,Y+Math.sin(a)*r1);cx.stroke()}
+  g=cx.createRadialGradient(X,Y,0,X,Y,R*.5);
+  g.addColorStop(0,'#fff');g.addColorStop(.4,hexA(COL,.95));g.addColorStop(1,hexA(COL,0));
+  cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*.5*(1+lvl*.5),0,6.283);cx.fill();
+  cx.lineWidth=1.2;cx.strokeStyle=hexA(COL,.9);
+  for(let k=0;k<7;k++){cx.beginPath();for(let s=0;s<=10;s++){const a=k/7*6.283+t*.3+Math.sin(t*7+k*2+s)*.12,r=R*(.12+s*.045)+Math.sin(t*13+k*5+s*3)*R*.03*(1+lvl*4);cx.lineTo(X+Math.cos(a)*r,Y+Math.sin(a)*r)}cx.stroke()}
+  wx.clearRect(0,0,WW,WH);const n=64,bw=WW/n;wx.fillStyle=hexA(COL,.85);
+  for(let i=0;i<n;i++){const env=Math.exp(-Math.pow(i/n-.5,2)*7),h=Math.max(2,(Math.abs(Math.sin(i*1.9+t*7))*.6+.4)*env*(.1+lvl*2.4)*WH);wx.fillRect(i*bw+1,WH/2-h/2,bw-2,h)}
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function setState(s){state=s;const n={idle:'מוכן',listen:'מקשיב…',think:'חושב…',speak:'מדבר…'}[s];$('#st').textContent='סטטוס: '+n;$('#vl').textContent='קלט קולי // '+n;$('#dmic').classList.toggle('on',s==='listen')}
+
+/* ---------- הקשבה ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function listen(){
+  if(state==='listen'&&rec){rec.stop();return}
+  if(!SR){add('ai','הדפדפן הזה לא תומך בזיהוי דיבור. נסה Chrome.');return}
+  stopSpeak();
+  rec=new SR();rec.lang=cfg.lang==='he'?'he-IL':'en-US';rec.interimResults=true;rec.continuous=false;
+  let fin='';
+  rec.onstart=()=>setState('listen');
+  rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}bump=.5;$('#sub').textContent=fin+tmp};
+  rec.onerror=e=>{setState('idle');if(e.error==='not-allowed')add('ai','אין הרשאת מיקרופון. אשר אותה בהגדרות הדפדפן.')};
+  rec.onend=()=>{if(state==='listen')setState('idle');if(fin.trim())handle(fin.trim())};
+  try{rec.start()}catch(e){setState('idle')}
+}
+
+
+/* ---------- דיבור ---------- */
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function speak(txt){
+  stopSpeak();setState('idle');
+  if(!('speechSynthesis' in window))return;
+  const clean=txt.replace(/[*_#`]/g,'');
+  const u=new SpeechSynthesisUtterance(clean);
+  u.lang=/[\u0590-\u05FF]/.test(clean)?'he-IL':'en-US';u.rate=cfg.rate;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(u.lang.slice(0,2)));
+  if(v)u.voice=v;
+  u.onstart=()=>setState('speak');u.onend=u.onerror=()=>setState('idle');
+  speechSynthesis.speak(u);
+}
+$('#st').onclick=()=>{stopSpeak();setState('idle')};
+
+/* ---------- יומן ---------- */
+function add(role,text){
+  const d=document.createElement('div');d.className=role;d.textContent=text;
+  const L=$('#log');L.appendChild(d);while(L.children.length>6)L.firstChild.remove();L.scrollTop=L.scrollHeight;
+}
+function renderLog(){$('#log').textContent='';hist.slice(-4).forEach(h=>add(h.r==='user'?'me':'ai',h.t))}
+
+/* ---------- פקודות מקומיות ---------- */
+const SITES={'יוטיוב':'https://www.youtube.com','youtube':'https://www.youtube.com','גוגל':'https://www.google.com','google':'https://www.google.com','וואטסאפ':'https://web.whatsapp.com','whatsapp':'https://web.whatsapp.com','גיטהאב':'https://github.com','github':'https://github.com','ספוטיפיי':'https://open.spotify.com','spotify':'https://open.spotify.com'};
+function local(t){
+  const l=t.toLowerCase().trim();let m;
+  if(m=l.match(/(?:טיימר|תזכיר לי|timer).*?(\d+)\s*(דקות|דקה|שניות|שניה|minutes?|seconds?)/)){
+    const n=+m[1],u=/^(ש|sec)/.test(m[2])?1:60;
+    setTimeout(()=>{add('ai','הטיימר נגמר.');speak('הטיימר נגמר!')},n*u*1000);
+    return `סבבה, טיימר של ${n} ${m[2]} התחיל. תשאיר את הדף פתוח.`;
+  }
+  if(/^(פתח|תפתח|open)\s/.test(l)){
+    const k=l.replace(/^(פתח|תפתח|open)\s+(את\s+)?/,'');
+    for(const s in SITES)if(k.includes(s)){window.open(SITES[s],'_blank');return `פותח ${s}.`}
+  }
+  if(m=l.match(/^(?:חפש|תחפש|search)\s+(?:בגוגל\s+)?(.+)/)){
+    window.open('https://www.google.com/search?q='+encodeURIComponent(m[1]),'_blank');
+    return `מחפש “${m[1]}” בגוגל.`;
+  }
+  return null;
+}
+
+/* ---------- Gemini ---------- */
+async function ask(text){
+  if(!cfg.key)return 'עוד אין לי מפתח. פתח הגדרות והדבק מפתח של Gemini.';
+  const sys=`אתה ג’רביס, העוזר הקולי האישי של ${cfg.name||'המשתמש'}. אתה חבר ישראלי חם, ישר ומצחיק, בלי להגזים. דבר בעברית ישראלית יומיומית, או באנגלית אם פונים אליך באנגלית. פנה אליו בשם ובלשון זכר. התשובות באורך בינוני, שניים עד ארבעה משפטים, אלא אם ביקשו פירוט. בלי markdown, בלי כוכביות ובלי רשימות, כי אתה מדבר בקול. אם אתה לא בטוח במשהו, תגיד. המשתמש הוא מפתח אתרים עצמאי שעובד מהטלפון, אז תעזור גם בקוד ובעבודה מול לקוחות. עכשיו: ${new Date().toLocaleString('he-IL')}.`;
+  let h=hist.slice(-20);while(h.length&&h[0].r!=='user')h.shift();
+  const body={systemInstruction:{parts:[{text:sys}]},contents:h.map(x=>({role:x.r,parts:[{text:x.t}]})).concat([{role:'user',parts:[{text}]}]),generationConfig:{temperature:.8,maxOutputTokens:1200}};
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!r.ok)throw new Error(j.error&&j.error.message?j.error.message:String(r.status));
+  const parts=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;
+  return parts?parts.map(p=>p.text||'').join(''):'לא קיבלתי תשובה.';
+}
+async function handle(text){
+  add('me',text);$('#sub').textContent='';
+  let a=local(text);
+  if(!a){
+    setState('think');
+    try{a=await ask(text);hist.push({r:'user',t:text},{r:'model',t:a});hist=hist.slice(-40);LS.s('jv_hist',hist)}
+    catch(e){a='משהו השתבש: '+e.message+'. בדוק את המפתח ואת שם המודל בהגדרות.'}
+  }
+  add('ai',a);speak(a);
+}
+function send(){const v=$('#inp').value.trim();if(v){$('#inp').value='';handle(v)}}
+$('#send').onclick=send;$('#inp').onkeydown=e=>{if(e.key==='Enter')send()};
+
+/* ---------- הגדרות ---------- */
+const SW=['#27c4ff','#ff4d4d','#ffb020','#3dff9a','#b36bff','#ff5fd2'];
+SW.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label','צבע '+c);b.onclick=()=>{setColor(c);$('#fc').value=c};$('#sws').appendChild(b)});
+function openSet(){
+  $('#fn').value=cfg.name;$('#fk').value=cfg.key;$('#fm').value=cfg.model;$('#fl').value=cfg.lang;$('#fr').value=cfg.rate;$('#fc').value=cfg.color;
+  $('#set').hidden=false;
+}
+$('#dset').onclick=openSet;$('#bclose').onclick=()=>{$('#set').hidden=true;rs()};
+$('#fn').oninput=e=>{cfg.name=e.target.value;save()};
+$('#fk').oninput=e=>{cfg.key=e.target.value.trim();save()};
+$('#fm').oninput=e=>{cfg.model=e.target.value.trim()||'gemini-2.5-flash';save()};
+$('#fl').onchange=e=>{cfg.lang=e.target.value;save()};
+$('#fr').oninput=e=>{cfg.rate=+e.target.value;save()};
+$('#fc').oninput=e=>setColor(e.target.value);
+$('#bpass').onclick=async()=>{const v=prompt('קוד חדש (לפחות 4 תווים)');if(v&&v.length>=4){cfg.pass=await sha(v);save();alert('הקוד עודכן')}};
+$('#bbio').onclick=async()=>{alert(await regBio()?'טביעת האצבע הופעלה':'לא הצלחתי להפעיל טביעת אצבע במכשיר הזה')};
+$('#bclr').onclick=()=>{if(confirm('למחוק את כל ההיסטוריה?')){hist=[];LS.s('jv_hist',[]);renderLog()}};
+
+SW.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label','צבע '+c);b.onclick=()=>{setColor(c);$('#fc').value=c};$('#pal').appendChild(b)});
+const pc=document.createElement('input');pc.type='color';pc.value=cfg.color;pc.style.cssText='width:44px;height:38px;padding:2px';pc.oninput=e=>{setColor(e.target.value);$('#fc').value=e.target.value};$('#pal').appendChild(pc);
+$('#dmic').onclick=listen;$('#orb').onclick=listen;
+$('#dtxt').onclick=()=>{const b=$('#bar');b.classList.toggle('show');if(b.classList.contains('show'))$('#inp').focus()};
+$('#dlock').onclick=()=>{stopSpeak();$('#app').hidden=true;$('#lock').hidden=false;lp.value='';lockInit()};
+$('#dmed').onclick=()=>window.open('https://www.youtube.com','_blank');
+$('#bpal').onclick=()=>$('#pal').classList.toggle('show');
+function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});$('#dt').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}
+tick();setInterval(tick,20000);
+let bat=null;
+function info(){
+  const c=navigator.connection;
+  $('#s1').textContent=navigator.onLine?(c&&c.effectiveType?c.effectiveType.toUpperCase():'מחובר'):'מנותק';
+  $('#s2').textContent=navigator.deviceMemory?'~'+navigator.deviceMemory+' GB':'-';
+  $('#s3').textContent=navigator.hardwareConcurrency||'-';
+  $('#s4').textContent=Math.floor(hist.length/2);
+  $('#tmod').textContent=cfg.model;
+  if(bat){$('#bt').textContent=Math.round(bat.level*100)+'%'+(bat.charging?' ⚡':'');$('#bf').style.width=Math.round(bat.level*100)+'%';$('#btb').hidden=false}
+  else if(!navigator.getBattery)$('#btb').hidden=true;
+}
+if(navigator.getBattery)navigator.getBattery().then(b=>{bat=b;['levelchange','chargingchange'].forEach(e=>b.addEventListener(e,info));info()}).catch(()=>{});
+setInterval(info,5000);info();
+$('#ddiag').onclick=()=>{info();const c=navigator.connection;const m=`דוח מערכת. ${bat?'הסוללה על '+Math.round(bat.level*100)+' אחוז'+(bat.charging?', בטעינה':'')+'. ':''}הרשת ${navigator.onLine?(c&&c.effectiveType?c.effectiveType:'מחוברת'):'מנותקת'}. ${Math.floor(hist.length/2)} שיחות בזיכרון.`;add('ai',m);speak(m)};
+$('#dnet').onclick=()=>{const c=navigator.connection;const m=navigator.onLine?`אני מחובר לרשת${c&&c.downlink?', מהירות בערך '+c.downlink+' מגה':''}.`:'אין חיבור לרשת.';add('ai',m);speak(m)};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+lockInit();
+</script>
+</body>
+</html>
